@@ -1,0 +1,6 @@
+[submodule "learn/build-your-own-x"]
+	path = learn/build-your-own-x
+	url = https://github.com/codecrafters-io/build-your-own-x.git
+[submodule "learn/learn-claude-code"]
+	path = learn/learn-claude-code
+	url = https://github.com/shareAI-lab/learn-claude-code.git

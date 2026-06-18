@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Skills 目录</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card-bg: #fff;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: #e8e4dd;
+    --accent: #d44c2f;
+    --tag-bg: #f3f0eb;
+    --tag-text: #5c5c5c;
+    --hover: #f7f4ef;
+    --shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .dark {
+    --bg: #1e1e20;
+    --card-bg: #28282b;
+    --text: #e0dcd4;
+    --text-muted: #9d9990;
+    --border: #3a3833;
+    --accent: #e8734a;
+    --tag-bg: #33312e;
+    --tag-text: #b5b0a6;
+    --hover: #2e2d2a;
+    --shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font: 15px/1.6 -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; min-height: 100vh;
+  }
+  nav {
+    width: 220px; flex-shrink: 0;
+    background: var(--card-bg); border-right: 1px solid var(--border);
+    padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  nav h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); padding: 0 20px; margin-bottom: 12px; }
+  nav a { display: flex; align-items: center; gap: 8px; padding: 6px 20px; text-decoration: none; color: var(--text); font-size: 14px; border-left: 3px solid transparent; transition: .15s; }
+  nav a:hover, nav a.active { background: var(--hover); border-left-color: var(--accent); }
+  main { flex: 1; padding: 32px 40px; max-width: 960px; }
+  header { margin-bottom: 36px; }
+  header h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  header p { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+  .toolbar input {
+    flex: 1; min-width: 200px; padding: 8px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card-bg); color: var(--text); font-size: 14px;
+  }
+  .toolbar input:focus { outline: none; border-color: var(--accent); }
+  .toolbar button {
+    padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card-bg); color: var(--text); cursor: pointer; font-size: 13px;
+    transition: .15s;
+  }
+  .toolbar button:hover { background: var(--hover); }
+  .stats { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  section { margin-bottom: 40px; scroll-margin-top: 20px; }
+  section h2 { font-size: 18px; font-weight: 600; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+  section h2 .count { font-size: 13px; font-weight: 400; color: var(--text-muted); background: var(--tag-bg); padding: 1px 8px; border-radius: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+    box-shadow: var(--shadow); transition: .15s;
+  }
+  .card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .card .trigger { display: inline-block; font-size: 12px; background: var(--tag-bg); color: var(--tag-text); padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; font-family: "SF Mono", "Cascadia Code", "Consolas", monospace; }
+  .card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .card .scene { font-size: 12px; color: var(--accent); margin-top: 8px; }
+  .card.hidden { display: none; }
+  section.no-results { display: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>分类</h2>
+  <a href="#design" class="active">🎨 前端设计 &amp; 审美</a>
+  <a href="#academic">📚 学术写作 &amp; 出版</a>
+  <a href="#slides">📊 演示 &amp; 课件</a>
+  <a href="#cad">🔧 CAD / 工程</a>
+  <a href="#dev">💻 代码质量 &amp; 开发</a>
+  <a href="#workflow">🛠 工作流 &amp; 效率</a>
+  <a href="#config">⚙️ 系统 &amp; 配置</a>
+  <a href="#resume">📋 简历求职</a>
+  <a href="#other">🎯 其他</a>
+</nav>
+
+<main>
+  <header>
+    <h1>Claude Code Skills 目录</h1>
+    <p>自动维护 · 最后更新 <time datetime="2026-06-10">2026-06-10</time> · 共 <strong id="totalCount">90</strong> 个技能</p>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="搜索技能名称、命令、用途…" oninput="filter()">
+    <button id="themeBtn" onclick="toggleTheme()">🌙 深色模式</button>
+  </div>
+
+<!-- ──────────────────── 前端设计 & 审美 ──────────────────── -->
+<section id="design">
+  <h2>🎨 前端设计 &amp; 审美 <span class="count">16</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>↗ impeccable</h3>
+      <span class="trigger">/impeccable &lt;子命令&gt;</span>
+      <p>AI 前端设计语言，20+ 子命令（craft/audit/critique/polish/bolder/quieter/overdrive），内置反模式规则禁止 Inter/Roboto、纯黑纯白、卡片套卡片等</p>
+      <div class="scene">网站 · 落地页 · 仪表盘 · 产品 UI · 组件 · 表单</div>
+    </div>
+    <div class="card">
+      <h3>design-taste-frontend</h3>
+      <span class="trigger">自动（检测前端任务）</span>
+      <p>Anti-slop 前端 skill v2，三档调节器（设计差异度 / 动效强度 / 视觉密度），自动推断设计方向</p>
+      <div class="scene">落地页 · 作品集 · 改版项目</div>
+    </div>
+    <div class="card">
+      <h3>taste-skill-v1</h3>
+      <span class="trigger">自动</span>
+      <p>taste-skill v1 原版，向后兼容旧项目</p>
+      <div class="scene">依赖 v1 行为的旧项目</div>
+    </div>
+    <div class="card">
+      <h3>soft-skill</h3>
+      <span class="trigger">自动</span>
+      <p>高端奢华 UI：柔和对比、大留白、高级字体、弹簧动画</p>
+      <div class="scene">高端品牌站 · Premium SaaS</div>
+    </div>
+    <div class="card">
+      <h3>minimalist-skill</h3>
+      <span class="trigger">自动</span>
+      <p>极简编辑风：暖单色调、印刷级排版、平板便当网格、无渐变重阴影</p>
+      <div class="scene">Notion / Linear 风格产品</div>
+    </div>
+    <div class="card">
+      <h3>brutalist-skill</h3>
+      <span class="trigger">自动</span>
+      <p>瑞士工业风：刚性网格、极端字号对比、实用主义色彩、模拟退化效果</p>
+      <div class="scene">数据密集仪表盘 · 另类作品集</div>
+    </div>
+    <div class="card">
+      <h3>redesign-skill</h3>
+      <span class="trigger">自动</span>
+      <p>已有网站 / App 升级改造，先审计再修复，不破坏功能</p>
+      <div class="scene">已有项目的设计翻新</div>
+    </div>
+    <div class="card">
+      <h3>image-to-code-skill</h3>
+      <span class="trigger">自动</span>
+      <p>图片 → 代码：先生成设计参考图 → 深度分析 → 实现</p>
+      <div class="scene">视觉优先的网页任务</div>
+    </div>
+    <div class="card">
+      <h3>imagegen-frontend-web</h3>
+      <span class="trigger">自动</span>
+      <p>网页设计参考图生成，每区块一图，不合并</p>
+      <div class="scene">落地页 · 营销站设计稿</div>
+    </div>
+    <div class="card">
+      <h3>imagegen-frontend-mobile</h3>
+      <span class="trigger">自动</span>
+      <p>移动端 App 概念图生成，iOS / Android 原生感</p>
+      <div class="scene">App 设计稿 · 多屏流程</div>
+    </div>
+    <div class="card">
+      <h3>brandkit</h3>
+      <span class="trigger">自动</span>
+      <p>品牌识别板生成：Logo 系统、调色板、字体、Identity Deck</p>
+      <div class="scene">品牌设计前期探索</div>
+    </div>
+    <div class="card">
+      <h3>gpt-tasteskill</h3>
+      <span class="trigger">自动</span>
+      <p>GSAP 高级动效：AIDA 页面结构、真实随机布局、严格 ScrollTrigger</p>
+      <div class="scene">需要复杂滚动动画的页面</div>
+    </div>
+    <div class="card">
+      <h3>stitch-skill</h3>
+      <span class="trigger">自动</span>
+      <p>Google Stitch 设计系统集成，生成 DESIGN.md</p>
+      <div class="scene">使用 Stitch 的项目</div>
+    </div>
+    <div class="card">
+      <h3>output-skill</h3>
+      <span class="trigger">自动</span>
+      <p>强制完整代码生成，禁止占位符，处理 token 截断</p>
+      <div class="scene">需要完整输出的任务</div>
+    </div>
+    <div class="card">
+      <h3>guizang-ppt-skill</h3>
+      <span class="trigger">用户提到"杂志风PPT/瑞士风PPT"</span>
+      <p>横向翻页网页 PPT（单 HTML），两种风格可选</p>
+      <div class="scene">分享 · 演讲 · 发布会风格网页 PPT</div>
+    </div>
+    <div class="card">
+      <h3>prototype</h3>
+      <span class="trigger">用户要"原型/快速验证"</span>
+      <p>快速原型：终端 App 或 UI 多方案切换</p>
+      <div class="scene">设计探索 · 概念验证</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 学术写作 & 出版 ──────────────────── -->
+<section id="academic">
+  <h2>📚 学术写作 &amp; 出版 <span class="count">11</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>nature-citation</h3>
+      <span class="trigger">"分段引用 / 补引用 / Nature系列引用"</span>
+      <p>Nature/CNS 严格引用：自动匹配 Nature Portfolio + Science + Cell Press 子刊</p>
+      <div class="scene">学术论文引用补充</div>
+    </div>
+    <div class="card">
+      <h3>nature-data</h3>
+      <span class="trigger">"数据可用性 / FAIR / 存储库"</span>
+      <p>Nature 数据可用性声明、存储库规划、FAIR 元数据检查</p>
+      <div class="scene">投稿前的数据声明准备</div>
+    </div>
+    <div class="card">
+      <h3>nature-figure</h3>
+      <span class="trigger">"做图 / 期刊图表"</span>
+      <p>投稿级科学图表（Python/matplotlib 或 R/ggplot2），SVG/PDF/TIFF 输出</p>
+      <div class="scene">Nature 等高分期刊图表</div>
+    </div>
+    <div class="card">
+      <h3>nature-paper2ppt</h3>
+      <span class="trigger">"做论文PPT / 组会PPT"</span>
+      <p>论文 → Nature 风格中文 PPTX，自动选图 + 中文解说 + 演讲备注</p>
+      <div class="scene">组会报告 · 论文分享</div>
+    </div>
+    <div class="card">
+      <h3>nature-polishing</h3>
+      <span class="trigger">"润色 / 改写 / 翻译学术段落"</span>
+      <p>Nature 风格学术英语润色 + 重构</p>
+      <div class="scene">投稿前英文润色</div>
+    </div>
+    <div class="card">
+      <h3>nature-reader</h3>
+      <span class="trigger">"翻译论文 / 做精读"</span>
+      <p>全文双语精读 Markdown，图表就近嵌入，保留源锚点</p>
+      <div class="scene">逐段翻译整篇论文</div>
+    </div>
+    <div class="card">
+      <h3>nature-response</h3>
+      <span class="trigger">"审稿回复 / 逐点回复"</span>
+      <p>审稿意见逐点回复函（rebuttal letter）起草 / 审查 / 修改</p>
+      <div class="scene">大修 / 小修后的回复</div>
+    </div>
+    <div class="card">
+      <h3>edit-article</h3>
+      <span class="trigger">"编辑文章 / 改进结构"</span>
+      <p>文章编辑：段落重构、清晰度提升、文字精简</p>
+      <div class="scene">非学术类的通用文章润色</div>
+    </div>
+    <div class="card">
+      <h3>writing-beats</h3>
+      <span class="trigger">有原材料要叙事组装</span>
+      <p>Choose-your-own-adventure 式逐节写作</p>
+      <div class="scene">散料 → 叙事性文章</div>
+    </div>
+    <div class="card">
+      <h3>writing-fragments</h3>
+      <span class="trigger">"碎片创作 / 头脑风暴"</span>
+      <p>挖掘式采访，收集异质写作碎片</p>
+      <div class="scene">写作前的想法收集</div>
+    </div>
+    <div class="card">
+      <h3>writing-shape</h3>
+      <span class="trigger">有草稿需要成型</span>
+      <p>从笔记 / 碎片 / 初稿 → 结构化文章</p>
+      <div class="scene">已有材料需要整理成文</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 演示 & 课件 ──────────────────── -->
+<section id="slides">
+  <h2>📊 演示 &amp; 课件 <span class="count">2</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>↗ exampass-assistant</h3>
+      <span class="trigger">/exampass</span>
+      <p>课件 → 复习系统：上传 PPT/PDF/Word 自动生成教授式讲义 + 28 题交互测试</p>
+      <div class="scene">期末复习 · 备考 · 课件转化</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── CAD / 工程 ──────────────────── -->
+<section id="cad">
+  <h2>🔧 CAD / 工程 <span class="count">8</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>autocad-drafting</h3>
+      <span class="trigger">使用 autocad-mcp 工具时</span>
+      <p>AutoCAD 绘图：实体 / 图层 / 块 / 标注 / P&ID / 视图等 8 类工具</p>
+      <div class="scene">DWG / DXF 图纸生成与修改</div>
+    </div>
+    <div class="card">
+      <h3>cad</h3>
+      <span class="trigger">Build123d 建模请求</span>
+      <p>STEP-first 3D CAD 建模（build123d/Python），支持关节、测量、导出</p>
+      <div class="scene">机械零件 · 装配体设计</div>
+    </div>
+    <div class="card">
+      <h3>cad-explorer</h3>
+      <span class="trigger">渲染 STEP/STL/URDF 等文件</span>
+      <p>CAD / 机器人模型可视化查看</p>
+      <div class="scene">3D 模型预览审查</div>
+    </div>
+    <div class="card">
+      <h3>↗ sdf</h3>
+      <span class="trigger">SDFormat 机器人模型</span>
+      <p>SDF 仿真模型生成与验证（Gazebo 等仿真器）</p>
+      <div class="scene">机器人仿真世界和模型</div>
+    </div>
+    <div class="card">
+      <h3>↗ srdf</h3>
+      <span class="trigger">MoveIt2 SRDF</span>
+      <p>MoveIt 规划语义（规划组 / 末端执行器 / 碰撞对）</p>
+      <div class="scene">机器人运动规划配置</div>
+    </div>
+    <div class="card">
+      <h3>↗ urdf</h3>
+      <span class="trigger">URDF 机器人描述</span>
+      <p>URDF 机器人结构生成（关节 / 惯量 / 碰撞 / 视觉几何）</p>
+      <div class="scene">ROS 机器人描述</div>
+    </div>
+    <div class="card">
+      <h3>↗ step-parts</h3>
+      <span class="trigger">标准件查找</span>
+      <p>step.parts 标准件目录搜索下载（螺丝 / 轴承 / 连接器）</p>
+      <div class="scene">查找标准 CAD 零件</div>
+    </div>
+    <div class="card">
+      <h3>↗ sendcutsend</h3>
+      <span class="trigger">SendCutSend 下单前</span>
+      <p>SendCutSend.com 订单预检（材料 / 厚度 / 服务兼容性）</p>
+      <div class="scene">激光切割 / CNC 外包前检查</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 代码质量 & 开发 ──────────────────── -->
+<section id="dev">
+  <h2>💻 代码质量 &amp; 开发 <span class="count">12</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>↗ code-review</h3>
+      <span class="trigger">/code-review</span>
+      <p>Diff 审查：正确性 bug + 复用 / 简化 / 效率问题</p>
+      <div class="scene">PR 审查 · 提交前检查</div>
+    </div>
+    <div class="card">
+      <h3>↗ simplify</h3>
+      <span class="trigger">/simplify</span>
+      <p>Diff 质量改进：复用 / 简化 / 效率，不找 bug</p>
+      <div class="scene">代码优化清理</div>
+    </div>
+    <div class="card">
+      <h3>↗ review</h3>
+      <span class="trigger">/review</span>
+      <p>双轴审查：Standards（编码规范）+ Spec（需求匹配）</p>
+      <div class="scene">分支 / PR 审查</div>
+    </div>
+    <div class="card">
+      <h3>↗ security-review</h3>
+      <span class="trigger">/security-review</span>
+      <p>当前分支安全审查</p>
+      <div class="scene">安全审计</div>
+    </div>
+    <div class="card">
+      <h3>↗ tdd</h3>
+      <span class="trigger">TDD 开发</span>
+      <p>红-绿-重构循环，测试驱动开发</p>
+      <div class="scene">新功能 · 修 bug</div>
+    </div>
+    <div class="card">
+      <h3>↗ verify</h3>
+      <span class="trigger">验证改动</span>
+      <p>运行 App 确认改动生效</p>
+      <div class="scene">手动验证 PR / 修复</div>
+    </div>
+    <div class="card">
+      <h3>diagnose</h3>
+      <span class="trigger">"诊断 / debug / 坏了"</span>
+      <p>严格诊断循环：复现 → 最小化 → 假设 → 插桩 → 修复 → 回归</p>
+      <div class="scene">硬 bug 和性能回归</div>
+    </div>
+    <div class="card">
+      <h3>improve-codebase-architecture</h3>
+      <span class="trigger">"改进架构"</span>
+      <p>代码库架构深化：发现耦合 / 重构机会</p>
+      <div class="scene">架构重构</div>
+    </div>
+    <div class="card">
+      <h3>setup-pre-commit</h3>
+      <span class="trigger">"设置 pre-commit"</span>
+      <p>Husky + lint-staged + 类型检查 + 测试</p>
+      <div class="scene">新项目的提交前检查</div>
+    </div>
+    <div class="card">
+      <h3>↗ init</h3>
+      <span class="trigger">/init</span>
+      <p>初始化 CLAUDE.md 代码库文档</p>
+      <div class="scene">新项目启动</div>
+    </div>
+    <div class="card">
+      <h3>claude-api</h3>
+      <span class="trigger">涉及 Anthropic SDK/API 时</span>
+      <p>Claude API 参考：模型 ID / 定价 / 缓存 / token 计数 / 迁移</p>
+      <div class="scene">构建 Claude API 应用</div>
+    </div>
+    <div class="card">
+      <h3>migrate-to-shoehorn</h3>
+      <span class="trigger">"shoehorn / 替换 as"</span>
+      <p>测试文件 as 类型断言 → @total-typescript/shoehorn 迁移</p>
+      <div class="scene">TypeScript 测试类型</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 工作流 & 效率 ──────────────────── -->
+<section id="workflow">
+  <h2>🛠 工作流 &amp; 效率 <span class="count">14</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>↗ find-skills</h3>
+      <span class="trigger">"有技能能… / 找skill"</span>
+      <p>搜索和安装新 Skill</p>
+      <div class="scene">扩展功能时</div>
+    </div>
+    <div class="card">
+      <h3>↗ write-a-skill</h3>
+      <span class="trigger">创建新 Skill</span>
+      <p>按标准结构编写 Skill（渐进披露 + 打包资源）</p>
+      <div class="scene">创建自定义 Skill</div>
+    </div>
+    <div class="card">
+      <h3>↗ to-issues</h3>
+      <span class="trigger">/to-issues</span>
+      <p>计划 / PRD → 独立 Issues（tracer-bullet 垂直切片）</p>
+      <div class="scene">需求 → 开发任务</div>
+    </div>
+    <div class="card">
+      <h3>↗ to-prd</h3>
+      <span class="trigger">/to-prd</span>
+      <p>对话上下文 → PRD 并发布到 Issue 跟踪器</p>
+      <div class="scene">需求文档化</div>
+    </div>
+    <div class="card">
+      <h3>triage</h3>
+      <span class="trigger">"分类issue / 管理issue"</span>
+      <p>Issue 状态机管理（按角色驱动的分类流水线）</p>
+      <div class="scene">Issue 管理</div>
+    </div>
+    <div class="card">
+      <h3>handoff</h3>
+      <span class="trigger">"交接 / 让其他agent继续"</span>
+      <p>对话 → 交接文档</p>
+      <div class="scene">Agent 间任务传递</div>
+    </div>
+    <div class="card">
+      <h3>grill-me</h3>
+      <span class="trigger">"grill me / 拷打我"</span>
+      <p>深入拷问用户的设计 / 计划直到完全清晰</p>
+      <div class="scene">计划评审</div>
+    </div>
+    <div class="card">
+      <h3>grill-with-docs</h3>
+      <span class="trigger">"对照领域模型拷问"</span>
+      <p>拷问 + 领域模型对照 + 术语修正 + 文档实时更新</p>
+      <div class="scene">设计决策记录</div>
+    </div>
+    <div class="card">
+      <h3>build-your-own-lab</h3>
+      <span class="trigger">/build-your-own-lab [topic]</span>
+      <p>基于 build-your-own-x + learn-claude-code 双知识库引导从零构建底层技术与 Agent</p>
+      <div class="scene">学习操作系统 / 数据库 / Git / Agent 开发</div>
+    </div>
+    <div class="card">
+      <h3>scaffold-exercises</h3>
+      <span class="trigger">"脚手架练习题"</span>
+      <p>创建练习目录结构（章节 / 问题 / 解答 / 讲解）</p>
+      <div class="scene">课程 / 教程练习设计</div>
+    </div>
+    <div class="card">
+      <h3>obsidian-vault</h3>
+      <span class="trigger">"笔记 / Obsidian"</span>
+      <p>Obsidian 笔记：搜索 / 创建 / 管理 + wikilinks + 索引</p>
+      <div class="scene">Obsidian 知识库操作</div>
+    </div>
+    <div class="card">
+      <h3>↗ loop</h3>
+      <span class="trigger">/loop [间隔] [命令]</span>
+      <p>定时循环执行命令</p>
+      <div class="scene">轮询状态 · 定时任务</div>
+    </div>
+    <div class="card">
+      <h3>deep-research</h3>
+      <span class="trigger">"深入研究某话题"</span>
+      <p>多源研究：搜索 → 抓取 → 对抗验证 → 综合报告</p>
+      <div class="scene">需要深度调研的专题</div>
+    </div>
+    <div class="card">
+      <h3>↗ caveman</h3>
+      <span class="trigger">/caveman</span>
+      <p>超压缩沟通模式，节约 ~75% token</p>
+      <div class="scene">大量对话时的 token 优化</div>
+    </div>
+    <div class="card">
+      <h3>↗ run</h3>
+      <span class="trigger">/run</span>
+      <p>启动项目 App 验证改动</p>
+      <div class="scene">实际运行确认</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 系统 & 配置 ──────────────────── -->
+<section id="config">
+  <h2>⚙️ 系统 &amp; 配置 <span class="count">3</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>↗ update-config</h3>
+      <span class="trigger">调整 settings.json</span>
+      <p>配置 Claude Code：权限 / hooks / 环境变量 / 插件 / MCP</p>
+      <div class="scene">任何设置变更</div>
+    </div>
+    <div class="card">
+      <h3>↗ keybindings-help</h3>
+      <span class="trigger">"改快捷键"</span>
+      <p>自定义键盘快捷键 / 和弦快捷键</p>
+      <div class="scene">修改默认键位</div>
+    </div>
+    <div class="card">
+      <h3>↗ fewer-permission-prompts</h3>
+      <span class="trigger">"减少权限弹窗"</span>
+      <p>扫描常用只读命令，添加优先允许列表</p>
+      <div class="scene">权限弹窗太多时</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── 简历求职 ──────────────────── -->
+<section id="resume">
+  <h2>📋 简历求职 <span class="count">20</span></h2>
+  <div class="grid">
+    <div class="card"><h3>resume-ats-optimizer</h3><span class="trigger">"ATS优化/关键词"</span><p>ATS 兼容优化、关键词匹配度分析、格式检查</p><div class="scene">投递前检查简历通过率</div></div>
+    <div class="card"><h3>resume-bullet-writer</h3><span class="trigger">"优化bullet"</span><p>STAR+XYZ 法则重写 bullet point，加入量化指标</p><div class="scene">简历描述平淡、缺乏量化</div></div>
+    <div class="card"><h3>resume-tailor</h3><span class="trigger">"针对JD定制"</span><p>针对具体 JD 定制简历内容，匹配关键词</p><div class="scene">投不同岗位需要差异化</div></div>
+    <div class="card"><h3>resume-quantifier</h3><span class="trigger">"添加量化数据"</span><p>寻找机会添加量化指标，估算合理范围</p><div class="scene">简历缺少数字和成果</div></div>
+    <div class="card"><h3>resume-formatter</h3><span class="trigger">"美化排版"</span><p>ATS 友好格式化、清晰排版、专业布局</p><div class="scene">简历排版单调或混乱</div></div>
+    <div class="card"><h3>resume-section-builder</h3><span class="trigger">"构建简历章节"</span><p>按经验和角色构建针对性简历章节</p><div class="scene">不确定某段经历怎么写</div></div>
+    <div class="card"><h3>resume-version-manager</h3><span class="trigger">"管理多版本"</span><p>跟踪不同版本、维护主简历</p><div class="scene">投多个方向需要版本管理</div></div>
+    <div class="card"><h3>cover-letter-generator</h3><span class="trigger">"生成求职信"</span><p>从简历+JD 生成个性化求职信</p><div class="scene">需要提交 cover letter</div></div>
+    <div class="card"><h3>job-description-analyzer</h3><span class="trigger">"分析JD"</span><p>分析职位描述、计算匹配度、识别差距</p><div class="scene">不确定是否适合某岗位</div></div>
+    <div class="card"><h3>interview-prep-generator</h3><span class="trigger">"面试准备"</span><p>生成 STAR 故事、模拟面试题</p><div class="scene">面试前准备</div></div>
+    <div class="card"><h3>linkedin-profile-optimizer</h3><span class="trigger">"优化LinkedIn"</span><p>LinkedIn 搜索优化、可见性提升</p><div class="scene">求职季需要曝光</div></div>
+    <div class="card"><h3>tech-resume-optimizer</h3><span class="trigger">"技术岗简历"</span><p>软件工程/PM/技术岗简历优化</p><div class="scene">投技术类岗位</div></div>
+    <div class="card"><h3>executive-resume-writer</h3><span class="trigger">"高管简历"</span><p>C-suite/VP 级简历撰写</p><div class="scene">高管级别求职</div></div>
+    <div class="card"><h3>academic-cv-builder</h3><span class="trigger">"学术CV"</span><p>学术 CV（出版物/基金/教学）</p><div class="scene">学术/科研岗位申请</div></div>
+    <div class="card"><h3>career-changer-translator</h3><span class="trigger">"转行简历"</span><p>跨行业可迁移技能识别与转换</p><div class="scene">转行求职</div></div>
+    <div class="card"><h3>creative-portfolio-resume</h3><span class="trigger">"创意岗简历"</span><p>创意岗简历（设计/艺术方向）</p><div class="scene">投设计/创意类岗位</div></div>
+    <div class="card"><h3>salary-negotiation-prep</h3><span class="trigger">"薪资谈判"</span><p>市场薪酬调研、谈判策略、还价脚本</p><div class="scene">接到 offer 后谈薪</div></div>
+    <div class="card"><h3>offer-comparison-analyzer</h3><span class="trigger">"对比offer"</span><p>多 offer 总包对比分析</p><div class="scene">同时拿到多个 offer</div></div>
+    <div class="card"><h3>portfolio-case-study-writer</h3><span class="trigger">"作品集案例"</span><p>简历 bullet→作品集案例转化</p><div class="scene">需要详细作品集</div></div>
+    <div class="card"><h3>reference-list-builder</h3><span class="trigger">"推荐人列表"</span><p>专业推荐人列表格式与准备</p><div class="scene">面试后需要提交推荐人</div></div>
+  </div>
+</section>
+
+<!-- ──────────────────── 其他 ──────────────────── -->
+<section id="other">
+  <h2>🎯 其他 <span class="count">3</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>cyber-eyes</h3>
+      <span class="trigger">发送图片 / 截图</span>
+      <p>千问 VL 图片识别转文字</p>
+      <div class="scene">看图 · 识图 · 读图</div>
+    </div>
+    <div class="card">
+      <h3>pdf-extraction</h3>
+      <span class="trigger">读取 PDF 文件时</span>
+      <p>用 pdfplumber 精准提取 PDF 中的文字、表格和元数据</p>
+      <div class="scene">带表格 / 复杂排版的 PDF 文档</div>
+    </div>
+    <div class="card">
+      <h3>git-guardrails-claude-code</h3>
+      <span class="trigger">"防误操作git"</span>
+      <p>阻断危险 git 命令（push --force / reset --hard / branch -D 等）</p>
+      <div class="scene">Git 安全防护</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function filter() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  let visible = 0;
+  cards.forEach(c => {
+    const text = c.textContent.toLowerCase();
+    if (!q || text.includes(q)) { c.classList.remove('hidden'); visible++; }
+    else { c.classList.add('hidden'); }
+  });
+  document.querySelectorAll('section').forEach(s => {
+    const hasVisible = s.querySelectorAll('.card:not(.hidden)').length > 0;
+    s.style.display = hasVisible ? '' : 'none';
+  });
+  document.getElementById('totalCount').textContent = visible;
+}
+function toggleTheme() {
+  const btn = document.getElementById('themeBtn');
+  if (document.documentElement.classList.toggle('dark')) {
+    btn.textContent = '☀️ 浅色模式'; localStorage.theme = 'dark';
+  } else {
+    btn.textContent = '🌙 深色模式'; localStorage.theme = 'light';
+  }
+}
+if (localStorage.theme === 'dark' || (!localStorage.theme && matchMedia('(prefers-color-scheme:dark)').matches)) {
+  document.documentElement.classList.add('dark');
+  document.getElementById('themeBtn').textContent = '☀️ 浅色模式';
+}
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

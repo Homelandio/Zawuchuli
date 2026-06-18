@@ -1,0 +1,23 @@
+# 个人文件
+实验报告_填写版.docx
+面试问题预测_杨定铮.docx
+面试问题预测_杨定铮.md
+*.xlsx
+*.py
+!generate_report.py
+
+# MATLAB
+*.m
+
+# 项目配置
+.claude/
+
+# 个人文档
+实验报告填写内容.md
+
+# 临时文件
+tmp_*
+gen_*
+*.py
+!generate_report.py
+*.m
